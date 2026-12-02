@@ -516,5 +516,596 @@
     "v": "Photovoltaik, Batteriespeicher, Sauna, Garage und 2 Stellplätze"
    }
   ]
+ },
+ {
+  "id": "wuelfrath-zfh",
+  "art": "verkauft",
+  "titel": "Zweifamilienhaus mit Einliegerwohnung",
+  "ort": "Wülfrath",
+  "kurz": "9 Zimmer · ca. 243 m²",
+  "bild": "assets/img/referenzen/wuelfrath-zfh/cover.jpg",
+  "bilder": [
+   "assets/img/referenzen/wuelfrath-zfh/01.jpg",
+   "assets/img/referenzen/wuelfrath-zfh/02.jpg",
+   "assets/img/referenzen/wuelfrath-zfh/03.jpg",
+   "assets/img/referenzen/wuelfrath-zfh/04.jpg",
+   "assets/img/referenzen/wuelfrath-zfh/05.jpg",
+   "assets/img/referenzen/wuelfrath-zfh/06.jpg",
+   "assets/img/referenzen/wuelfrath-zfh/07.jpg",
+   "assets/img/referenzen/wuelfrath-zfh/08.jpg"
+  ],
+  "intro": "Ein Haus mit vielen Raumkonzepten: großzügig, modern und für mehrere Generationen gemacht.",
+  "text": [
+   "Dieses Zweifamilienhaus mit Einliegerwohnung wurde 2014 gebaut und bietet auf rund 243 m² Wohnfläche neun Zimmer. Vier Bäder und ein Gäste-WC, drei Balkone beziehungsweise Loggien sowie eine Gartenterrasse und eine Terrasse im Untergeschoss sorgen für viel Komfort im Alltag.",
+   "Beheizt wird das Haus mit einer Luft-Wasser-Wärmepumpe (A+) und Fußbodenheizung. Fünf Garagen- und Stellplätze und ein gepflegter Garten gehören dazu. Die Einliegerwohnung eignet sich für die Familie, für Gäste oder zur Vermietung."
+  ],
+  "fakten": [
+   {
+    "k": "Art",
+    "v": "Zweifamilienhaus mit Einliegerwohnung"
+   },
+   {
+    "k": "Wohnfläche",
+    "v": "ca. 243 m²"
+   },
+   {
+    "k": "Nutzfläche",
+    "v": "ca. 25 m²"
+   },
+   {
+    "k": "Grundstück",
+    "v": "ca. 439 m²"
+   },
+   {
+    "k": "Zimmer",
+    "v": "9"
+   },
+   {
+    "k": "Baujahr",
+    "v": "2014"
+   },
+   {
+    "k": "Heizung",
+    "v": "Luft-Wasser-Wärmepumpe (A+), Fußbodenheizung"
+   },
+   {
+    "k": "Bäder",
+    "v": "4 Bäder und 1 Gäste-WC"
+   },
+   {
+    "k": "Außenbereich",
+    "v": "Garten, 2 Terrassen, 3 Balkone/Loggien, 5 Garagen- und Stellplätze"
+   }
+  ]
+ },
+ {
+  "id": "mettmann-gruenaue",
+  "art": "verkauft",
+  "titel": "Doppelhaushälfte mit Dachstudio",
+  "ort": "Mettmann-Goldberg",
+  "kurz": "4 Zimmer · ca. 153 m²",
+  "bild": "assets/img/referenzen/mettmann-gruenaue/cover.jpg",
+  "bilder": [
+   "assets/img/referenzen/mettmann-gruenaue/01.jpg",
+   "assets/img/referenzen/mettmann-gruenaue/02.jpg",
+   "assets/img/referenzen/mettmann-gruenaue/03.jpg",
+   "assets/img/referenzen/mettmann-gruenaue/04.jpg",
+   "assets/img/referenzen/mettmann-gruenaue/05.jpg",
+   "assets/img/referenzen/mettmann-gruenaue/06.jpg",
+   "assets/img/referenzen/mettmann-gruenaue/07.jpg",
+   "assets/img/referenzen/mettmann-gruenaue/08.jpg"
+  ],
+  "intro": "Wohnen wie im Bilderbuch: modern, hell und mit Terrasse im Grünen.",
+  "text": [
+   "Diese Doppelhaushälfte aus dem Jahr 2016 bietet auf rund 153 m² Wohnfläche vier Zimmer und ein ausgebautes Dachstudio. Das Erdgeschoss ist mit Küche samt Essbereich, Wohnzimmer und Gäste-WC offen aufgeteilt und führt direkt auf Terrasse und Garten. Im Obergeschoss liegen das Schlafzimmer, zwei Kinder- oder Arbeitszimmer und das Vollbad.",
+   "Hochwertige Fliesen- und Parkettböden, eine Warmwasser-Fußbodenheizung sowie eine Gasbrennwerttherme mit Solarkollektoren machen das Haus zeitgemäß und sparsam im Betrieb. Im Keller stehen zwei Kellerräume und ein Heizraum zur Verfügung."
+  ],
+  "fakten": [
+   {
+    "k": "Art",
+    "v": "Doppelhaushälfte"
+   },
+   {
+    "k": "Wohnfläche",
+    "v": "ca. 153 m²"
+   },
+   {
+    "k": "Nutzfläche",
+    "v": "ca. 57 m²"
+   },
+   {
+    "k": "Grundstück",
+    "v": "ca. 241 m²"
+   },
+   {
+    "k": "Zimmer",
+    "v": "4"
+   },
+   {
+    "k": "Baujahr",
+    "v": "2016"
+   },
+   {
+    "k": "Heizung",
+    "v": "Gasbrennwerttherme mit Solarkollektoren, Fußbodenheizung"
+   },
+   {
+    "k": "Bäder",
+    "v": "Vollbad, Duschbad, Gäste-WC"
+   },
+   {
+    "k": "Außenbereich",
+    "v": "Terrasse und Garten"
+   }
+  ]
+ },
+ {
+  "id": "haan-dg",
+  "art": "verkauft",
+  "titel": "Dachgeschosswohnung mit Loggia",
+  "ort": "Haan",
+  "kurz": "3 Zimmer · ca. 99 m²",
+  "bild": "assets/img/referenzen/haan-dg/cover.jpg",
+  "bilder": [
+   "assets/img/referenzen/haan-dg/01.jpg",
+   "assets/img/referenzen/haan-dg/02.jpg",
+   "assets/img/referenzen/haan-dg/03.jpg",
+   "assets/img/referenzen/haan-dg/04.jpg",
+   "assets/img/referenzen/haan-dg/05.jpg",
+   "assets/img/referenzen/haan-dg/06.jpg",
+   "assets/img/referenzen/haan-dg/07.jpg",
+   "assets/img/referenzen/haan-dg/08.jpg",
+   "assets/img/referenzen/haan-dg/09.jpg"
+  ],
+  "intro": "Traumhafte Dachgeschosswohnung mit Aufzug, Loggia und viel Platz zum Wohnen und Arbeiten.",
+  "text": [
+   "Die Dachgeschosswohnung in der vierten Etage bietet rund 99 m² mit drei Zimmern, einem Büro mit beleuchteten Einbauregalen und einer Loggia mit Abstellraum. Die Wohnung wurde 2011 kernsaniert, Elektrik, Bäder und Böden sind erneuert. Eichen-Dielenboden in den Wohnräumen, ein helles Vollbad und ein Gäste-WC runden das Bild ab.",
+   "Ein Aufzug (2015) führt bis in die Wohnung, die Gaszentralheizung stammt von 2017, und die Fenster wurden in den letzten Jahren erneuert. Die Einbauküche mit Thekenbereich gehört dazu."
+  ],
+  "fakten": [
+   {
+    "k": "Art",
+    "v": "Dachgeschosswohnung"
+   },
+   {
+    "k": "Wohnfläche",
+    "v": "ca. 99 m²"
+   },
+   {
+    "k": "Zimmer",
+    "v": "3"
+   },
+   {
+    "k": "Baujahr",
+    "v": "1985, kernsaniert 2011"
+   },
+   {
+    "k": "Etage",
+    "v": "4. Etage mit Aufzug"
+   },
+   {
+    "k": "Heizung",
+    "v": "Gaszentralheizung (2017)"
+   },
+   {
+    "k": "Bäder",
+    "v": "Vollbad und Gäste-WC"
+   },
+   {
+    "k": "Außenbereich",
+    "v": "Loggia"
+   }
+  ]
+ },
+ {
+  "id": "wuelfrath-fachwerk",
+  "art": "verkauft",
+  "titel": "Wohn- und Geschäftshaus als Kapitalanlage",
+  "ort": "Wülfrath",
+  "kurz": "2 Läden · 1 Wohnung",
+  "bild": "assets/img/referenzen/wuelfrath-fachwerk/cover.jpg",
+  "bilder": [
+   "assets/img/referenzen/wuelfrath-fachwerk/01.jpg",
+   "assets/img/referenzen/wuelfrath-fachwerk/02.jpg",
+   "assets/img/referenzen/wuelfrath-fachwerk/03.jpg",
+   "assets/img/referenzen/wuelfrath-fachwerk/04.jpg",
+   "assets/img/referenzen/wuelfrath-fachwerk/05.jpg",
+   "assets/img/referenzen/wuelfrath-fachwerk/06.jpg",
+   "assets/img/referenzen/wuelfrath-fachwerk/07.jpg"
+  ],
+  "intro": "Kapitalanlage in lukrativer Lage: denkmalgeschütztes Fachwerk mit viel Potenzial.",
+  "text": [
+   "Dieses denkmalgeschützte Fachwerkhaus liegt zentral in Wülfrath und vereint zwei Ladenlokale mit rund 35 m² und 52 m² sowie eine Wohnung mit etwa 177 m² über Obergeschoss, Dachgeschoss und Spitzboden. Ein Gewölbekeller mit rund 48 m² ergänzt das Angebot.",
+   "Das Haus ist dauerhaft vermietet, jede Einheit wird über eine eigene Gasetagenheizung versorgt. Das Grundstück umfasst rund 305 m² und bietet einen Garten hinter dem Haus."
+  ],
+  "fakten": [
+   {
+    "k": "Art",
+    "v": "Wohn- und Geschäftshaus"
+   },
+   {
+    "k": "Einheiten",
+    "v": "2 Ladenlokale, 1 Wohnung"
+   },
+   {
+    "k": "Wohnfläche",
+    "v": "ca. 177 m²"
+   },
+   {
+    "k": "Grundstück",
+    "v": "ca. 305 m²"
+   },
+   {
+    "k": "Baujahr",
+    "v": "Denkmalgeschütztes Fachwerk"
+   },
+   {
+    "k": "Heizung",
+    "v": "Gasetagenheizung je Einheit"
+   },
+   {
+    "k": "Extras",
+    "v": "Gewölbekeller, Garten"
+   }
+  ]
+ },
+ {
+  "id": "erkrath-haus",
+  "art": "verkauft",
+  "titel": "Kleines Haus mit Garten und Spitzboden",
+  "ort": "Erkrath",
+  "kurz": "Haus mit Terrasse und Garten",
+  "bild": "assets/img/referenzen/erkrath-haus/cover.jpg",
+  "bilder": [
+   "assets/img/referenzen/erkrath-haus/01.jpg",
+   "assets/img/referenzen/erkrath-haus/02.jpg",
+   "assets/img/referenzen/erkrath-haus/03.jpg",
+   "assets/img/referenzen/erkrath-haus/04.jpg",
+   "assets/img/referenzen/erkrath-haus/05.jpg",
+   "assets/img/referenzen/erkrath-haus/06.jpg",
+   "assets/img/referenzen/erkrath-haus/07.jpg",
+   "assets/img/referenzen/erkrath-haus/08.jpg",
+   "assets/img/referenzen/erkrath-haus/09.jpg",
+   "assets/img/referenzen/erkrath-haus/10.jpg",
+   "assets/img/referenzen/erkrath-haus/11.jpg",
+   "assets/img/referenzen/erkrath-haus/12.jpg"
+  ],
+  "intro": "Ein Haus mit Charakter: Fachwerkbalken, Spitzboden und kleiner Garten.",
+  "text": [
+   "Dieses Haus in Erkrath überzeugt mit offenen Wohnbereichen, sichtbaren Holzbalken und einer Terrasse mit kleinem Garten. Küche, Wohnzimmer und Diele sind hell, im Obergeschoss und Spitzboden finden Schlafzimmer und Bad Platz.",
+   "Ein Duschbad im Erdgeschoss und ein Wannenbad unter dem Dach sorgen für Komfort im Alltag."
+  ],
+  "fakten": [
+   {
+    "k": "Art",
+    "v": "Haus zum Kauf"
+   },
+   {
+    "k": "Außenbereich",
+    "v": "Terrasse und kleiner Garten"
+   },
+   {
+    "k": "Bäder",
+    "v": "Duschbad und Wannenbad"
+   },
+   {
+    "k": "Extras",
+    "v": "Spitzboden"
+   }
+  ]
+ },
+ {
+  "id": "duesseldorf-verkauf",
+  "art": "verkauft",
+  "titel": "Helle Wohnung mit Balkon",
+  "ort": "Düsseldorf",
+  "kurz": "Wohnung mit Balkon",
+  "bild": "assets/img/referenzen/duesseldorf-verkauf/cover.jpg",
+  "bilder": [
+   "assets/img/referenzen/duesseldorf-verkauf/01.jpg",
+   "assets/img/referenzen/duesseldorf-verkauf/02.jpg",
+   "assets/img/referenzen/duesseldorf-verkauf/03.jpg",
+   "assets/img/referenzen/duesseldorf-verkauf/04.jpg",
+   "assets/img/referenzen/duesseldorf-verkauf/05.jpg",
+   "assets/img/referenzen/duesseldorf-verkauf/06.jpg",
+   "assets/img/referenzen/duesseldorf-verkauf/07.jpg",
+   "assets/img/referenzen/duesseldorf-verkauf/08.jpg",
+   "assets/img/referenzen/duesseldorf-verkauf/09.jpg",
+   "assets/img/referenzen/duesseldorf-verkauf/10.jpg",
+   "assets/img/referenzen/duesseldorf-verkauf/11.jpg",
+   "assets/img/referenzen/duesseldorf-verkauf/12.jpg",
+   "assets/img/referenzen/duesseldorf-verkauf/13.jpg",
+   "assets/img/referenzen/duesseldorf-verkauf/14.jpg"
+  ],
+  "intro": "Helle Wohnung mit Balkon in gepflegter Wohnanlage im Grünen.",
+  "text": [
+   "Diese Wohnung in einer gepflegten Düsseldorfer Wohnanlage bietet einen hellen Wohn- und Essbereich, ein Schlafzimmer, eine Küche mit Einbauküche und ein Bad mit Wanne sowie ein Duschbad. Der Balkon liegt ruhig zur grünen Gartenseite.",
+   "Das gepflegte Treppenhaus und die begrünten Außenanlagen runden den guten Eindruck ab."
+  ],
+  "fakten": [
+   {
+    "k": "Art",
+    "v": "Eigentumswohnung"
+   },
+   {
+    "k": "Bäder",
+    "v": "Wannenbad und Duschbad"
+   },
+   {
+    "k": "Außenbereich",
+    "v": "Balkon"
+   }
+  ]
+ },
+ {
+  "id": "solingen-dorper",
+  "art": "verkauft",
+  "titel": "Eigentumswohnungen im Mehrfamilienhaus",
+  "ort": "Solingen-Mitte",
+  "kurz": "1–2 Zimmer · ca. 39–71 m²",
+  "bild": "assets/img/referenzen/solingen-dorper/cover.jpg",
+  "bilder": [
+   "assets/img/referenzen/solingen-dorper/01.jpg",
+   "assets/img/referenzen/solingen-dorper/02.jpg",
+   "assets/img/referenzen/solingen-dorper/03.jpg"
+  ],
+  "intro": "Urbaner Lifestyle in Solingen-Mitte: Hochparterre-Wohnungen mit Loggia.",
+  "text": [
+   "In einem gepflegten Backsteinhaus in Solingen-Mitte haben wir vier Eigentumswohnungen im ersten Obergeschoss vermarktet. Die Wohnungen haben eine Wohnfläche von rund 39 bis 71 m², ein bis zwei Zimmer, ein Wannenbad und jeweils eine Loggia.",
+   "Das Haus wurde 1984 gebaut und renoviert, beheizt wird mit Gaszentralheizung. Einzelgaragen sind teils über das Treppenhaus erreichbar."
+  ],
+  "fakten": [
+   {
+    "k": "Art",
+    "v": "Etagenwohnungen"
+   },
+   {
+    "k": "Wohnfläche",
+    "v": "ca. 39 bis 71 m²"
+   },
+   {
+    "k": "Zimmer",
+    "v": "1 bis 2"
+   },
+   {
+    "k": "Baujahr",
+    "v": "1984, renoviert"
+   },
+   {
+    "k": "Heizung",
+    "v": "Gaszentralheizung"
+   },
+   {
+    "k": "Bäder",
+    "v": "Wannenbad"
+   },
+   {
+    "k": "Außenbereich",
+    "v": "Loggia, Garage"
+   }
+  ]
+ },
+ {
+  "id": "erkrath-penthouse",
+  "art": "vermietet",
+  "titel": "Penthousewohnung mit Dachterrasse",
+  "ort": "Erkrath-Unterfeldhaus",
+  "kurz": "2 Zimmer · ca. 75 m²",
+  "bild": "assets/img/referenzen/erkrath-penthouse/cover.jpg",
+  "bilder": [
+   "assets/img/referenzen/erkrath-penthouse/01.jpg",
+   "assets/img/referenzen/erkrath-penthouse/02.jpg",
+   "assets/img/referenzen/erkrath-penthouse/03.jpg",
+   "assets/img/referenzen/erkrath-penthouse/04.jpg",
+   "assets/img/referenzen/erkrath-penthouse/05.jpg",
+   "assets/img/referenzen/erkrath-penthouse/06.jpg",
+   "assets/img/referenzen/erkrath-penthouse/07.jpg",
+   "assets/img/referenzen/erkrath-penthouse/08.jpg"
+  ],
+  "intro": "Schicke Penthousewohnung für Menschen mit hohen Wohnansprüchen.",
+  "text": [
+   "Die 2-Zimmer-Penthousewohnung liegt im obersten Geschoss eines massiv gebauten Wohnhauses und ist bequem per Aufzug erreichbar. Eine bodentiefe Fensterfront führt auf die uneinsehbare Dachterrasse, von der aus der Blick weit über die Umgebung reicht.",
+   "Zur Ausstattung gehören eine moderne Einbauküche, ein saniertes Bad mit Wanne und Laminatböden. Wasch- und Trockenraum, ein Mieterkeller, ein Tiefgaragenstellplatz und ein Hausmeisterservice sind inklusive."
+  ],
+  "fakten": [
+   {
+    "k": "Art",
+    "v": "Penthousewohnung"
+   },
+   {
+    "k": "Wohnfläche",
+    "v": "ca. 75 m²"
+   },
+   {
+    "k": "Zimmer",
+    "v": "2"
+   },
+   {
+    "k": "Baujahr",
+    "v": "1976"
+   },
+   {
+    "k": "Etage",
+    "v": "Penthouse mit Aufzug"
+   },
+   {
+    "k": "Heizung",
+    "v": "Gaszentralheizung"
+   },
+   {
+    "k": "Bäder",
+    "v": "Wannenbad"
+   },
+   {
+    "k": "Außenbereich",
+    "v": "Dachterrasse"
+   },
+   {
+    "k": "Extras",
+    "v": "Tiefgaragenstellplatz, Mieterkeller"
+   }
+  ]
+ },
+ {
+  "id": "mettmann-elberfelder",
+  "art": "vermietet",
+  "titel": "Dreizimmerwohnung mit großer Terrasse",
+  "ort": "Mettmann",
+  "kurz": "3 Zimmer · ca. 82 m²",
+  "bild": "assets/img/referenzen/mettmann-elberfelder/cover.jpg",
+  "bilder": [
+   "assets/img/referenzen/mettmann-elberfelder/01.jpg",
+   "assets/img/referenzen/mettmann-elberfelder/02.jpg",
+   "assets/img/referenzen/mettmann-elberfelder/03.jpg",
+   "assets/img/referenzen/mettmann-elberfelder/04.jpg",
+   "assets/img/referenzen/mettmann-elberfelder/05.jpg",
+   "assets/img/referenzen/mettmann-elberfelder/06.jpg",
+   "assets/img/referenzen/mettmann-elberfelder/07.jpg"
+  ],
+  "intro": "Wohnoase in bevorzugter Innenstadtnähe mit uneinsehbarer Terrasse.",
+  "text": [
+   "Diese gut aufgeteilte Dreizimmerwohnung liegt im ersten Obergeschoss, fußläufig zu den Königshof-Galerien und zur Regio-Bahn. Neben dem Wohn- und Essbereich mit Zugang zur Terrasse gibt es ein Schlafzimmer, ein Arbeits- oder Kinderzimmer und ein Tageslicht-Duschbad.",
+   "Heller Vinylboden, weiß geflieste Küche, Diele und Bad sowie ein Kellerraum machen die Wohnung sofort bezugsfertig."
+  ],
+  "fakten": [
+   {
+    "k": "Art",
+    "v": "Etagenwohnung"
+   },
+   {
+    "k": "Wohnfläche",
+    "v": "ca. 82 m²"
+   },
+   {
+    "k": "Zimmer",
+    "v": "3"
+   },
+   {
+    "k": "Baujahr",
+    "v": "2004"
+   },
+   {
+    "k": "Etage",
+    "v": "1. Obergeschoss"
+   },
+   {
+    "k": "Heizung",
+    "v": "Gaszentralheizung"
+   },
+   {
+    "k": "Bäder",
+    "v": "Duschbad mit Fenster"
+   },
+   {
+    "k": "Außenbereich",
+    "v": "Große Terrasse"
+   },
+   {
+    "k": "Extras",
+    "v": "Kellerraum"
+   }
+  ]
+ },
+ {
+  "id": "mettmann-metzkausen",
+  "art": "vermietet",
+  "titel": "Erdgeschosswohnung mit Terrasse und Garten",
+  "ort": "Mettmann-Metzkausen",
+  "kurz": "3,5 Zimmer · ca. 112 m²",
+  "bild": "assets/img/referenzen/mettmann-metzkausen/cover.jpg",
+  "bilder": [
+   "assets/img/referenzen/mettmann-metzkausen/01.jpg",
+   "assets/img/referenzen/mettmann-metzkausen/02.jpg",
+   "assets/img/referenzen/mettmann-metzkausen/03.jpg",
+   "assets/img/referenzen/mettmann-metzkausen/04.jpg",
+   "assets/img/referenzen/mettmann-metzkausen/05.jpg",
+   "assets/img/referenzen/mettmann-metzkausen/06.jpg"
+  ],
+  "intro": "Frisch renoviert: großzügig wohnen auf zwei Ebenen mit direktem Gartenzugang.",
+  "text": [
+   "Die 2026 umfassend renovierte Erdgeschosswohnung erstreckt sich über zwei Ebenen mit rund 112 m². Das große Wohnzimmer führt auf Terrasse und Garten, dazu gibt es Gäste-WC, Vollbad und mehrere Zimmer im Souterrain.",
+   "Neue Bodenbeläge, frisch gestrichene Wände und Außenrollläden sorgen für ein modernes Wohngefühl. Eine Doppelgarage vor dem Haus gehört dazu."
+  ],
+  "fakten": [
+   {
+    "k": "Art",
+    "v": "Terrassenwohnung"
+   },
+   {
+    "k": "Wohnfläche",
+    "v": "ca. 112 m²"
+   },
+   {
+    "k": "Zimmer",
+    "v": "3,5"
+   },
+   {
+    "k": "Baujahr",
+    "v": "1986, renoviert 2026"
+   },
+   {
+    "k": "Etagen",
+    "v": "Erdgeschoss und Souterrain"
+   },
+   {
+    "k": "Heizung",
+    "v": "Gaszentralheizung"
+   },
+   {
+    "k": "Bäder",
+    "v": "Vollbad und Gäste-WC"
+   },
+   {
+    "k": "Außenbereich",
+    "v": "Terrasse und Garten"
+   },
+   {
+    "k": "Extras",
+    "v": "Doppelgarage"
+   }
+  ]
+ },
+ {
+  "id": "wuelfrath-laden",
+  "art": "vermietet",
+  "titel": "Ladenlokal in der Wülfrather Innenstadt",
+  "ort": "Wülfrath",
+  "kurz": "ca. 37 m² Verkaufsfläche",
+  "bild": "assets/img/referenzen/wuelfrath-laden/cover.jpg",
+  "bilder": [
+   "assets/img/referenzen/wuelfrath-laden/01.jpg",
+   "assets/img/referenzen/wuelfrath-laden/02.jpg",
+   "assets/img/referenzen/wuelfrath-laden/03.jpg",
+   "assets/img/referenzen/wuelfrath-laden/04.jpg",
+   "assets/img/referenzen/wuelfrath-laden/05.jpg",
+   "assets/img/referenzen/wuelfrath-laden/06.jpg"
+  ],
+  "intro": "Ladenlokal im Altbau mit Schaufensterfront und Fachwerkcharme.",
+  "text": [
+   "Das Ladenlokal im Erdgeschoss eines Altbaus bietet rund 37 m² Verkaufsfläche mit großer Schaufensterfront. Sichtbare dunkle Fachwerkbalken und heller Boden schaffen eine besondere Atmosphäre.",
+   "Der hintere Bereich lässt sich flexibel nutzen, geheizt wird mit Gasetagenheizung."
+  ],
+  "fakten": [
+   {
+    "k": "Art",
+    "v": "Ladenlokal"
+   },
+   {
+    "k": "Verkaufsfläche",
+    "v": "ca. 37 m²"
+   },
+   {
+    "k": "Baujahr",
+    "v": "Altbau bis 1945"
+   },
+   {
+    "k": "Etage",
+    "v": "Erdgeschoss"
+   },
+   {
+    "k": "Heizung",
+    "v": "Gasetagenheizung"
+   }
+  ]
  }
 ]
