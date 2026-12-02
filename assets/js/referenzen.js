@@ -5,7 +5,7 @@
   fb.forEach(function (x) {
     x.addEventListener("click", function () {
       fb.forEach(function (y) { y.setAttribute("aria-pressed", y === x ? "true" : "false"); });
-      karten.forEach(function (c) { c.hidden = x.dataset.f !== "alle" && c.dataset.art !== x.dataset.f; });
+      document.querySelectorAll(".ref-gruppe").forEach(function (g) { g.hidden = x.dataset.f !== "alle" && g.dataset.art !== x.dataset.f; });
     });
   });
 
