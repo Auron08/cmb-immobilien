@@ -229,13 +229,7 @@ function makeWorld(scene) {
 
   const m4 = new THREE.Matrix4();
 
-  // Gepflegter Rasen: sanfte Mähstreifen, sonst nichts vor dem Haus
-  const streifenM = new THREE.MeshBasicMaterial({ color: 0xb2d455 });
-  for (let k = -5; k <= 5; k++) {
-    const st = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 90), streifenM);
-    st.rotation.x = -Math.PI / 2; st.position.set(k * 8.8, -0.015, 8);
-    world.add(st);
-  }
+  // Wiese: einfarbiges Grün, keine Streifen
 
   // Himmelskuppel, Sonne und Wolken: folgen der Kamera, drehen sich mit ihrem Blickwinkel
   const sky = new THREE.Group();
