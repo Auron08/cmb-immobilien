@@ -499,8 +499,8 @@ p.lead + p.lead, .section-head p + p, .hv-lead + .hv-lead, .cta p + p { margin-t
   .beat h2 { font-size: clamp(1.3rem, 4.6vh, 2.1rem); margin-bottom: .8rem; }
   .beat .kicker { margin-bottom: .8rem; }
   #story .beat .lead, #story .beat .lead--em { font-size: clamp(.92rem, 2.3vh, 1.1rem); line-height: 1.45; }
-  #etagen li { width: auto; max-width: 16rem; padding: .3rem .6rem; }
-  #etagen span { display: none; }
-  #etagen strong { font-size: .68rem; }
+  #etagen li { width: max-content; max-width: 25rem; padding: .28rem .6rem; }
+  #etagen span { display: block; font-size: .7rem; line-height: 1.25; margin-top: .1rem; white-space: nowrap; }
+  #etagen strong { font-size: .66rem; letter-spacing: .2em; }
 }
 @media (min-width: 761px) and (max-width: 1500px) { #story .beat-inner { max-width: 29rem; } }

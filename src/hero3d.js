@@ -94,7 +94,7 @@ function build() {
 
   // 1 Erdgeschoss (Vermietung)
   {
-    const g = addLayer('eg', 1.7, [0, 5.4, 0], 0.35, [0, 1.5, 0]);
+    const g = addLayer('eg', 1.7, [0, 6.2, 0], 0.35, [0, 1.5, 0]);
     const win = [{ x: -3, y: 0.25, w: 1.8, h: 1.5 }, { x: 3, y: 0.25, w: 1.8, h: 1.5 }];
     g.add(mesh(panel(10, 3, 0.3, [{ x: 0, y: -0.35, w: 1.3, h: 2.3 }, ...win]), M.wall, 0, 1.5, 3.5));
     g.add(mesh(panel(10, 3, 0.3, win), M.wall, 0, 1.5, -3.5));
@@ -327,9 +327,12 @@ function start() {
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
-  let W = 1, H = 1;
+  let W = 1, H = 1, inset = 0;
   function resize() {
     W = innerWidth; H = innerHeight;
+    // Obere feste Leisten (Kopf + Suchleiste) verdecken Bildfläche: Haus in den sichtbaren Rest einpassen
+    const kopf = document.querySelector('.site-header'), such = document.querySelector('.searchbar');
+    inset = W >= 900 ? Math.min(((kopf ? kopf.offsetHeight : 0) + (such ? such.offsetHeight : 0)), H * 0.45) : 0;
     renderer.setPixelRatio(dpr);
     renderer.setSize(W, H, false);
     composer.setPixelRatio(dpr);
@@ -376,10 +379,11 @@ function start() {
     const asp = W / H;
     let h = s.frame, off = s.off;
     if (asp < 1) { h = s.frame * clamp(0.62 / asp, 1, 2.4); off = 0; }
+    else if (inset > 0) h = s.frame * (H / (H - inset)) * (s.e > 0.5 ? 0.86 : 1);
     const dist = h / 2 / Math.tan(rad(camera.fov / 2));
     const az = rad(s.az), el = rad(s.el);
     dir.set(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az));
-    tgt.set(s.tx, s.ty + (asp < 1 ? h * 0.12 : 0), s.tz);
+    tgt.set(s.tx, s.ty + (asp < 1 ? h * 0.12 : 0) + (asp >= 1 ? (inset / 2) * (h / H) : 0), s.tz);
     right.set(Math.cos(az), 0, -Math.sin(az)).multiplyScalar(-off * h * asp);
     pos.copy(tgt).addScaledVector(dir, dist).add(right);
     tgt.add(right);
@@ -399,6 +403,7 @@ function start() {
   function updateLabels(e) {
     const desktop = W >= 900;
     const vis = desktop ? smooth(clamp((e - 0.8) / 0.2, 0, 1)) * smooth(1 - clamp(Math.abs(cur.az + 22) / 55, 0, 1)) : 0;
+    const maxLiW = Math.max.apply(null, labels.map((x) => x.offsetWidth));
     labels.forEach((li, i) => {
       const L = layers[i];
       if (!L) return;
@@ -406,7 +411,7 @@ function start() {
       v3.copy(L.group.position).add(L.center); v3.x = 5.6;
       v3.project(camera);
       const px = (v3.x * 0.5 + 0.5) * W, py = (-v3.y * 0.5 + 0.5) * H;
-      const lx = W * 0.77;
+      const lx = Math.min(W * 0.77, W - maxLiW - 24);
       li.style.opacity = vis.toFixed(3);
       li.style.transform = `translate(${lx}px, ${py}px) translateY(-50%)`;
       lines[i].setAttribute('x1', px); lines[i].setAttribute('y1', py);
