@@ -1102,5 +1102,66 @@
     "v": "Gasetagenheizung"
    }
   ]
+ },
+ {
+  "id": "mettmann-duesseldorfer",
+  "art": "verkauft",
+  "titel": "Dreizimmerwohnung in Cityrandlage",
+  "ort": "Mettmann",
+  "kurz": "3 Zimmer · ca. 90 m²",
+  "bild": "assets/img/referenzen/mettmann-duesseldorfer/cover.jpg",
+  "bilder": [
+   "assets/img/referenzen/mettmann-duesseldorfer/01.jpg",
+   "assets/img/referenzen/mettmann-duesseldorfer/02.jpg",
+   "assets/img/referenzen/mettmann-duesseldorfer/03.jpg",
+   "assets/img/referenzen/mettmann-duesseldorfer/04.jpg",
+   "assets/img/referenzen/mettmann-duesseldorfer/05.jpg",
+   "assets/img/referenzen/mettmann-duesseldorfer/06.jpg",
+   "assets/img/referenzen/mettmann-duesseldorfer/07.jpg",
+   "assets/img/referenzen/mettmann-duesseldorfer/08.jpg"
+  ],
+  "intro": "Gepflegte Wohnung in einem Fünfparteienhaus, fußläufig zur Mettmanner Innenstadt.",
+  "text": [
+   "Die Dreizimmerwohnung liegt im zweiten Obergeschoss und bietet rund 90 m² Wohnfläche. Von der großzügigen Diele mit beleuchtetem Spiegeleinbauschrank gelangen Sie in den hellen Wohn- und Essbereich mit offener Küche und Theke, in Schlafzimmer und Kinder- oder Arbeitszimmer sowie in das Vollbad mit Fenster und Doppelwaschtisch.",
+   "Eine Sonnenfensterfront mit bodentiefem, aufklappbarem Fensterelement sorgt für viel Licht und einen schönen Ausblick. Abgehängte Decken mit Halogenspots, Laminatböden, Einbauküche mit Elektrogeräten und ein Kellerraum runden die Ausstattung ab. Die Wohnung wird wegen der guten Verkehrsanbindung regelmäßig als Monteurswohnung genutzt."
+  ],
+  "fakten": [
+   {
+    "k": "Art",
+    "v": "Etagenwohnung"
+   },
+   {
+    "k": "Wohnfläche",
+    "v": "ca. 90 m²"
+   },
+   {
+    "k": "Nutzfläche",
+    "v": "ca. 5 m²"
+   },
+   {
+    "k": "Zimmer",
+    "v": "3"
+   },
+   {
+    "k": "Baujahr",
+    "v": "1905, saniert"
+   },
+   {
+    "k": "Etage",
+    "v": "2. Obergeschoss"
+   },
+   {
+    "k": "Heizung",
+    "v": "Nachtstromspeicherheizung"
+   },
+   {
+    "k": "Bäder",
+    "v": "Vollbad mit Fenster"
+   },
+   {
+    "k": "Extras",
+    "v": "Einbauküche, Kellerraum, Waschmaschinenanschluss"
+   }
+  ]
  }
 ]
