@@ -180,7 +180,7 @@ function skyTexture(stops) {
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
-const SKY_STOPS = [[0, '#2f8fe6'], [0.22, '#4aa3ee'], [0.36, '#69b6f3'], [0.44, '#8fcaf8'], [0.485, '#b9e0fd'], [0.5, '#dff0ff'], [0.51, '#aacd4d'], [1, '#98bb3a']];
+const SKY_STOPS = [[0, '#0f55bd'], [0.25, '#1768d0'], [0.4, '#237fe0'], [0.47, '#3a98ec'], [0.5, '#5aaaf0'], [0.512, '#5aaaf0'], [0.52, '#aacd4d'], [1, '#98bb3a']];
 
 function dayEnv(renderer) {
   const env = new THREE.Scene();
@@ -220,7 +220,7 @@ function makeWorld(scene) {
   scene.add(world);
 
   // Wiese: eine einzige Fläche in CMB-Grün
-  const meadow = new THREE.Mesh(new THREE.CircleGeometry(190, 64), new THREE.MeshBasicMaterial({ color: 0xaacd4d }));
+  const meadow = new THREE.Mesh(new THREE.CircleGeometry(900, 64), new THREE.MeshBasicMaterial({ color: 0xaacd4d }));
   meadow.rotation.x = -Math.PI / 2;
   meadow.position.y = -0.02;
   world.add(meadow);
@@ -229,28 +229,18 @@ function makeWorld(scene) {
 
   const m4 = new THREE.Matrix4();
 
-  // Gepflegter Rasen: sanfte Mähstreifen, Plattenweg zur Haustür, beschnittene Hecken und Buchskugeln
+  // Gepflegter Rasen: sanfte Mähstreifen, sonst nichts vor dem Haus
   const streifenM = new THREE.MeshBasicMaterial({ color: 0xb2d455 });
   for (let k = -5; k <= 5; k++) {
     const st = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 90), streifenM);
     st.rotation.x = -Math.PI / 2; st.position.set(k * 8.8, -0.015, 8);
     world.add(st);
   }
-  const weg = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 40), new THREE.MeshStandardMaterial({ color: 0xddd9d0, roughness: 0.9 }));
-  weg.rotation.x = -Math.PI / 2; weg.position.set(0, 0.01, 24.3);
-  world.add(weg);
-  const heckeM = mat(0x6f9f35, 0.95);
-  const hecke = new THREE.BoxGeometry(0.8, 0.8, 14);
-  [-2.1, 2.1].forEach((x) => { const h = new THREE.Mesh(hecke, heckeM); h.position.set(x, 0.4, 12); world.add(h); });
-  const kugel = new THREE.SphereGeometry(1, 20, 14);
-  [[-6.4, 4.9, 0.95], [6.4, 4.9, 0.95], [-4.2, 4.9, 0.7], [4.2, 4.9, 0.7], [-2.1, 19.4, 0.75], [2.1, 19.4, 0.75]].forEach(([x, z, r]) => {
-    const b = new THREE.Mesh(kugel, heckeM); b.scale.setScalar(r); b.position.set(x, r, z); world.add(b);
-  });
 
   // Himmelskuppel, Sonne und Wolken: folgen der Kamera, drehen sich mit ihrem Blickwinkel
   const sky = new THREE.Group();
   scene.add(sky);
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(170, 32, 16), new THREE.MeshBasicMaterial({ map: skyTexture(SKY_STOPS), side: THREE.BackSide, fog: false, depthWrite: false }));
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(600, 32, 16), new THREE.MeshBasicMaterial({ map: skyTexture(SKY_STOPS), side: THREE.BackSide, fog: false, depthWrite: false }));
   dome.renderOrder = -10;
   scene.add(dome);
   // Sonnenlicht, kommt immer von schräg vorn links oben (relativ zur Kamera)
@@ -293,11 +283,11 @@ function start() {
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xdff0ff);
-  scene.fog = new THREE.Fog(0xcfe6fb, 110, 330);
+  scene.fog = new THREE.Fog(0x7dbaf0, 160, 640);
   scene.environment = dayEnv(renderer);
   scene.environmentIntensity = 0.5;
 
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 700);
   const { root, layers, heart } = build();
   scene.add(root);
 
