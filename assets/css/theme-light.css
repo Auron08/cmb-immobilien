@@ -504,3 +504,9 @@ p.lead + p.lead, .section-head p + p, .hv-lead + .hv-lead, .cta p + p { margin-t
   #etagen strong { font-size: .66rem; letter-spacing: .2em; }
 }
 @media (min-width: 761px) and (max-width: 1500px) { #story .beat-inner { max-width: 29rem; } }
+
+.ref-gruppe + .ref-gruppe { margin-top: 4rem; }
+.ref-gruppe-titel { font-family: var(--serif); font-size: 1.8rem; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 1.5rem; padding-bottom: .6rem; border-bottom: 2px solid var(--gruen); }
+.ref-stadt + .ref-stadt { margin-top: 2.5rem; }
+.ref-stadt-titel { font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; color: #5b7a12; margin: 0 0 1rem; font-weight: 600; }
+.ref-gruppe[hidden] { display: none; }
