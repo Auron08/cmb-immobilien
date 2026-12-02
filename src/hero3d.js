@@ -227,55 +227,25 @@ function makeWorld(scene) {
 
   const mat = (color, rough = 0.9) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0, flatShading: true, envMapIntensity: 0.6 });
 
-  // Bäume weit hinten und an den Seiten (blockieren nie die Sicht aufs Haus)
-  const trunk = new THREE.CylinderGeometry(0.28, 0.4, 3, 8);
-  const crown = new THREE.IcosahedronGeometry(1, 1);
-  const fir = new THREE.ConeGeometry(1, 1, 8);
-  const trunkM = mat(0x6b4a2e), crownM = [mat(0x3f9a30), mat(0x4aa83a), mat(0x2f8a2c)], firM = mat(0x2f7a38);
-  const tree = (x, z, s, kind) => {
-    const g = new THREE.Group();
-    if (kind === 0) {
-      const t = new THREE.Mesh(trunk, trunkM); t.position.y = 1.5; g.add(t);
-      [[0, 4.6, 0, 2.6], [1.4, 3.7, 0.4, 1.8], [-1.3, 3.9, -0.5, 1.9]].forEach(([cx, cy, cz, r], i) => {
-        const c = new THREE.Mesh(crown, crownM[i % 3]); c.scale.setScalar(r); c.position.set(cx, cy, cz); g.add(c);
-      });
-    } else {
-      const t = new THREE.Mesh(trunk, trunkM); t.position.y = 1; t.scale.set(0.7, 0.7, 0.7); g.add(t);
-      [[0, 3, 2.4, 3], [0, 5, 1.9, 2.6], [0, 6.9, 1.4, 2.2]].forEach(([, cy, r, h]) => {
-        const c = new THREE.Mesh(fir, firM); c.scale.set(r, h, r); c.position.y = cy; g.add(c);
-      });
-    }
-    g.scale.setScalar(s); g.position.set(x, 0, z); g.rotation.y = rnd() * 6;
-    world.add(g);
-  };
-  for (let i = 0; i < 46; i++) {
-    const a = (i / 46) * Math.PI * 2 + rnd() * 0.12, d = 60 + rnd() * 34;
-    tree(Math.sin(a) * d, Math.cos(a) * d, 0.9 + rnd() * 0.9, rnd() < 0.72 ? 0 : 1);
-  }
-
-  // Büsche und Hecken, niedrig
-  const bush = new THREE.IcosahedronGeometry(1, 1);
-  [[-9.5, -3, 1.5], [9.8, -4, 1.7], [-10.5, 6, 1.2], [10.6, 7, 1.3], [-6, -10, 1.8], [7, -11, 1.6], [0, -13, 2]].forEach(([x, z, r], i) => {
-    const m = new THREE.Mesh(bush, crownM[i % 3]); m.scale.set(r, r * 0.8, r); m.position.set(x, r * 0.55, z); world.add(m);
-  });
-
   const m4 = new THREE.Matrix4();
 
-  // Weißer Gartenzaun (Latten instanziert), vorn mit Lücke für den Weg
-  const pick = new THREE.BoxGeometry(0.18, 1.05, 0.06);
-  const post = [];
-  const edge = (x0, z0, x1, z1) => {
-    const n = Math.round(Math.hypot(x1 - x0, z1 - z0) / 0.55);
-    for (let i = 0; i <= n; i++) {
-      const t = i / n, x = x0 + (x1 - x0) * t, z = z0 + (z1 - z0) * t;
-      if (z > 15.5 && Math.abs(x) < 1.6) continue;
-      post.push([x, z, Math.atan2(x1 - x0, z1 - z0)]);
-    }
-  };
-  edge(-17, -15, 17, -15); edge(17, -15, 17, 17); edge(-17, 17, -17, -15); edge(-17, 17, 17, 17);
-  const fence = new THREE.InstancedMesh(pick, new THREE.MeshStandardMaterial({ color: 0xe9e5db, roughness: 0.8 }), post.length);
-  post.forEach(([x, z, r], i) => { m4.makeRotationY(r); m4.setPosition(x, 0.52, z); fence.setMatrixAt(i, m4); });
-  world.add(fence);
+  // Gepflegter Rasen: sanfte Mähstreifen, Plattenweg zur Haustür, beschnittene Hecken und Buchskugeln
+  const streifenM = new THREE.MeshBasicMaterial({ color: 0xb2d455 });
+  for (let k = -5; k <= 5; k++) {
+    const st = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 90), streifenM);
+    st.rotation.x = -Math.PI / 2; st.position.set(k * 8.8, -0.015, 8);
+    world.add(st);
+  }
+  const weg = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 40), new THREE.MeshStandardMaterial({ color: 0xddd9d0, roughness: 0.9 }));
+  weg.rotation.x = -Math.PI / 2; weg.position.set(0, 0.01, 24.3);
+  world.add(weg);
+  const heckeM = mat(0x6f9f35, 0.95);
+  const hecke = new THREE.BoxGeometry(0.8, 0.8, 14);
+  [-2.1, 2.1].forEach((x) => { const h = new THREE.Mesh(hecke, heckeM); h.position.set(x, 0.4, 12); world.add(h); });
+  const kugel = new THREE.SphereGeometry(1, 20, 14);
+  [[-6.4, 4.9, 0.95], [6.4, 4.9, 0.95], [-4.2, 4.9, 0.7], [4.2, 4.9, 0.7], [-2.1, 19.4, 0.75], [2.1, 19.4, 0.75]].forEach(([x, z, r]) => {
+    const b = new THREE.Mesh(kugel, heckeM); b.scale.setScalar(r); b.position.set(x, r, z); world.add(b);
+  });
 
   // Himmelskuppel, Sonne und Wolken: folgen der Kamera, drehen sich mit ihrem Blickwinkel
   const sky = new THREE.Group();

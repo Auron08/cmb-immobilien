@@ -490,3 +490,17 @@ p.lead + p.lead, .section-head p + p, .hv-lead + .hv-lead, .cta p + p { margin-t
 .vk-youtube { background: linear-gradient(160deg, #98bb3a, #2f3437 85%); }
 @media (min-width: 901px) { .section-head > h2 { grid-column: 1; grid-row: 1 / span 2; } .section-head > p { grid-column: 2; } .section-head > p + p { margin-top: .6rem; } }
 @media (min-width: 901px) { .section-head > h2 + p { align-self: end; } .section-head > p + p { align-self: start; } }
+
+/* Laptop-Ansicht (niedrige Bildschirme): kleinere Texte, schmale Etagen-Beschriftungen, kein Überlappen */
+@media (min-width: 761px) and (max-height: 860px) {
+  #story .beat { padding-top: 5rem; padding-bottom: 2.5rem; }
+  #story .beat-inner { padding: 1.3rem 1.6rem; max-width: 30rem; }
+  .beat h1 { font-size: clamp(1.5rem, 5.4vh, 2.6rem); margin-bottom: .8rem; }
+  .beat h2 { font-size: clamp(1.3rem, 4.6vh, 2.1rem); margin-bottom: .8rem; }
+  .beat .kicker { margin-bottom: .8rem; }
+  #story .beat .lead, #story .beat .lead--em { font-size: clamp(.92rem, 2.3vh, 1.1rem); line-height: 1.45; }
+  #etagen li { width: auto; max-width: 16rem; padding: .3rem .6rem; }
+  #etagen span { display: none; }
+  #etagen strong { font-size: .68rem; }
+}
+@media (min-width: 761px) and (max-width: 1500px) { #story .beat-inner { max-width: 29rem; } }
