@@ -428,8 +428,8 @@ section[aria-labelledby="team-titel"].section--paper { background-color: rgba(17
 .quote-side .stars { display: block; margin-bottom: .3rem; }
 
 /* 3D-Haus im Garten: heller Hintergrund, deshalb Textfelder mit dunklem Grund für gute Lesbarkeit */
-#welt { background: #2f3437 url(../img/kueste.jpg) 55% 50% / cover no-repeat; }
-@media (max-aspect-ratio: 1/1) { #welt { background-position: 68% 50%; } }
+#welt { background: #2f3437 url(../img/kueste.jpg) 70% 50% / cover no-repeat; }
+@media (max-aspect-ratio: 1/1) { #welt { background-position: 72% 50%; } }
 @media (min-width: 761px) {
   #story .beat-inner { background: rgba(36, 42, 45, .72); padding: 1.9rem 2.1rem; border-radius: 6px; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
   #story .beat .lead, #story .beat .lead--em { color: #f1efea; text-shadow: none; }

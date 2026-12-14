@@ -311,6 +311,7 @@ function start() {
     composer.setSize(W, H);
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
+    fitHero();
     computeAt();
     if (reduced) frame(0.016, true);
   }
@@ -325,6 +326,20 @@ function start() {
   ];
   const KEYS = ['frame', 'az', 'el', 'off', 'e', 'ts', 'tx', 'ty', 'tz'];
   CUES.forEach((c) => { [c.tx, c.ty, c.tz] = c.t; });
+  // Start-Einstellung: Haus exakt an die Stelle im Küstenfoto setzen (Foto: cover, Position 70 % / 50 %)
+  const PH = { w: 1248, h: 831, bx: 908, by: 548, hw: 638, fx: 0.7, fy: 0.5 };
+  function fitHero() {
+    if (W / H < 1) return;
+    const sc = Math.max(W / PH.w, H / PH.h);
+    const bx = -(PH.w * sc - W) * PH.fx + PH.bx * sc, by = -(PH.h * sc - H) * PH.fy + PH.by * sc, tw = PH.hw * sc;
+    let hF = 12.5 * 1.12 * H / tw, k = 1.12;
+    for (let i = 0; i < 3; i++) { k = 1 / (1 - 4 / (1.866 * hF)); hF = 12.5 * k * H / tw; }
+    const c = CUES[0];
+    c.frame = hF * (H - inset) / H;
+    c.off = (bx / W - 0.5) / k;
+    c.ty = (by - H / 2) * hF / (H * k) - (inset / 2) * (hF / H);
+    c.t[1] = c.ty;
+  }
   let ats = [0, 0.25, 0.5, 0.75, 1];
   function computeAt() {
     const span = Math.max(1, story.offsetHeight - innerHeight);
