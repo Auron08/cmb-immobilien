@@ -90,7 +90,12 @@ function build() {
   const photo = (map, side) => new THREE.MeshStandardMaterial({ map, side, roughness: 0.82, metalness: 0, envMapIntensity: 0.35, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: 0.16 });
   const MF = photo(tFront, THREE.FrontSide);
   const MB = photo(tBack, THREE.BackSide);
-  const MS = new THREE.MeshStandardMaterial({ map: tNoise, vertexColors: true, roughness: 0.9, metalness: 0, envMapIntensity: 0.03, emissive: 0x6a6254 });
+  const tSide = tex('assets/img/haus/side.jpg');
+  const tRoof = tex('assets/img/haus/roof.jpg'); tRoof.wrapS = tRoof.wrapT = THREE.MirroredRepeatWrapping;
+  const tChim = tex('assets/img/haus/chimney.jpg'); tChim.wrapS = tChim.wrapT = THREE.RepeatWrapping;
+  const sideMat = (map, extra) => new THREE.MeshStandardMaterial(Object.assign({ map, roughness: 0.85, metalness: 0, envMapIntensity: 0.3, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: 0.14 }, extra));
+  const MW = sideMat(tSide), MR = sideMat(tRoof, { color: 0xd6cfc4 }), MC = sideMat(tChim);
+  const MS = new THREE.MeshStandardMaterial({ color: 0xb8ad96, map: tNoise, roughness: 0.92, metalness: 0, envMapIntensity: 0.1, emissive: 0x4a463e });
   const M = { heart: new THREE.MeshStandardMaterial({ color: 0x4f9a16, emissive: 0x58c20c, emissiveIntensity: 0.8, roughness: 0.35 }) };
 
   const root = new THREE.Group();
@@ -108,8 +113,22 @@ function build() {
     root.add(g);
     const pts = HAUS.bands[bi][0];
     const shape = new THREE.Shape(pts.map(([px, py]) => new THREE.Vector2((px - CX) * S, (y1 - py) * S)));
+    const EL = (y1 - 292) * S;            // Traufhöhe im Dachband
+    const sqz = (q) => {                   // Walmdach: fällt zur Vorder-/Rückseite hin ab, der Mittelgiebel bleibt
+      const wgt = clamp((Math.abs(q.x) - 1.25) / 0.65, 0, 1), lim = EL + (DEPTH / 2 - Math.abs(q.z)) * 0.6;
+      if (q.y > lim) q.y += (lim - q.y) * wgt;
+    };
+    const densify = (shp) => {
+      const v = shp.getPoints(), o = [];
+      for (let i = 0; i < v.length; i++) {
+        const a0 = v[i], b0 = v[(i + 1) % v.length], n0 = Math.max(1, Math.ceil(a0.distanceTo(b0) / 0.25));
+        for (let j = 0; j < n0; j++) o.push(a0.clone().lerp(b0, j / n0));
+      }
+      return o;
+    };
     // Vorder-/Rückseite
-    const cap = new THREE.ShapeGeometry(shape);
+    const capV = bi === 0 ? densify(shape).map((v) => { const q = { x: v.x, y: v.y, z: DEPTH / 2 }; sqz(q); return new THREE.Vector2(q.x, q.y); }) : shape.getPoints();
+    const cap = new THREE.ShapeGeometry(new THREE.Shape(capV));
     const pos = cap.attributes.position, uvF = [], uvB = [];
     for (let i = 0; i < pos.count; i++) {
       const px = pos.getX(i) / S + CX, py = y1 - pos.getY(i) / S;
@@ -121,24 +140,49 @@ function build() {
     capB.setAttribute('uv', new THREE.Float32BufferAttribute(uvB, 2));
     const f = new THREE.Mesh(capF, MF); f.position.z = DEPTH / 2;
     const b = new THREE.Mesh(capB, MB); b.position.z = -DEPTH / 2;
-    // Seitenflächen / Schnittflächen
-    const sg = sidesOnly(new THREE.ExtrudeGeometry(shape, { depth: DEPTH, bevelEnabled: false }));
-    sg.translate(0, 0, -DEPTH / 2);
-    const n = sg.attributes.normal, p = sg.attributes.position, col = [], uv = [];
-    const stone = bi >= 4;
-    for (let i = 0; i < n.count; i++) {
-      const ny = n.getY(i);
-      let c;
-      if (Math.abs(ny) > 0.95) c = [0.62, 0.52, 0.36];            // Geschossdecke / Schnittfläche
-      else if (ny > 0.1) c = [0.17, 0.165, 0.16];                   // Dachfläche
-      else c = stone ? [0.95, 0.88, 0.72] : [1, 0.96, 0.86];    // Putz / Naturstein
-      col.push(...c);
-      uv.push((p.getX(i) + p.getZ(i)) * 0.35, p.getY(i) * 0.35);
+    // Seitenflächen: Wand (Foto), Dach (Schindeln, Walm), Geschossdecken (Beton)
+    let sh2 = shape;
+    if (bi === 0) sh2 = new THREE.Shape(densify(shape));
+    const raw = new THREE.ExtrudeGeometry(sh2, { depth: DEPTH, steps: bi === 0 ? 20 : 1, bevelEnabled: false });
+    const sg = sidesOnly(raw); sg.translate(0, 0, -DEPTH / 2);
+    const P = sg.attributes.position;
+    const cls = { w: { p: [], u: [] }, r: { p: [], u: [] }, s: { p: [], u: [] } };
+    const wallH = bi === 0 ? EL : hgt;
+    const cell = { x: (bi % 2) * 0.5, y: Math.floor(bi / 2) / 3 };   // Atlas 2 x 3
+    const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), N = new THREE.Vector3();
+    for (let i = 0; i < P.count; i += 3) {
+      A.fromBufferAttribute(P, i); B.fromBufferAttribute(P, i + 1); C.fromBufferAttribute(P, i + 2);
+      N.subVectors(C, B).cross(new THREE.Vector3().subVectors(A, B)).normalize();
+      const cy = (A.y + B.y + C.y) / 3;
+      let k = 'r';
+      if (Math.abs(N.y) > 0.95) k = (bi === 0 && N.y > 0 && cy > EL + 0.05) ? 'r' : 's';
+      else if (Math.abs(N.y) < 0.2 && !(bi === 0 && cy > EL + 0.05)) k = 'w';
+      const V = [A, B, C].map((q) => q.clone());
+      if (bi === 0) V.forEach(sqz);
+      V.forEach((q, j) => {
+        cls[k].p.push(q.x, q.y, q.z);
+        if (k === 'w') {
+          const u = (DEPTH / 2 - q.z) / DEPTH, t = clamp(q.y / wallH, 0, 1);
+          cls[k].u.push(cell.x + 0.004 + u * (0.5 - 0.008), 1 - (cell.y + (1 - t) / 3 * 0.992 + 0.002));
+        } else if (k === 'r') cls[k].u.push((q.x + q.z) * 0.3, q.y * 0.9 + (q.z - q.x) * 0.15);
+        else cls[k].u.push(q.x * 0.3, q.z * 0.3);
+      });
     }
-    sg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-    sg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-    const s = new THREE.Mesh(sg, MS);
-    g.add(f, b, s);
+    const mk = (c, mat) => {
+      if (!c.p.length) return null;
+      const gg = new THREE.BufferGeometry();
+      gg.setAttribute('position', new THREE.Float32BufferAttribute(c.p, 3));
+      gg.setAttribute('uv', new THREE.Float32BufferAttribute(c.u, 2));
+      gg.computeVertexNormals();
+      return new THREE.Mesh(gg, mat);
+    };
+    const parts = [f, b, mk(cls.w, MW), mk(cls.r, MR), mk(cls.s, MS)].filter(Boolean);
+    if (bi === 0) {      // Schornstein an der rechten Seitenwand
+      const ch = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.6, 0.95), MC); ch.position.set(5.85, 1.55, -1.5);
+      const cap2 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.12, 1.1), MS); cap2.position.set(5.85, 2.9, -1.5);
+      parts.push(ch, cap2);
+    }
+    g.add(...parts);
     layers.push({ name: ['sockel', 'verwaltung', 'vermietung', 'verkauf', 'kauf', 'dach'][li], group: g, base: new THREE.Vector3(0, baseY, 0), lift: new THREE.Vector3(0, LIFT[li], 0), order: ORDER[li], center: new THREE.Vector3(0, hgt / 2, 0) });
     if (bi === 0) {
       // Herz exakt an der Bildposition im Mittelgiebel
