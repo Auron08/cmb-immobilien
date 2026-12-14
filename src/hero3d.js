@@ -360,13 +360,17 @@ function start() {
       const gap = Math.max(240, lx - cardR - 36);
       const fit = clamp(14.6 * H / gap, 22, 40);
       h = s.frame + (fit - s.frame) * s.e;
+      h = Math.max(h, (6.2 + 6.4 * s.e) * 1.45 * (H / (H - inset))); // ganzer Stapel bleibt im Bild
       off = s.off + (((cardR + lx) / 2 / W - 0.5) - s.off) * s.e;
     }
     else if (inset > 0) h = s.frame * (H / (H - inset));
     const dist = h / 2 / Math.tan(rad(camera.fov / 2));
     const az = rad(s.az), el = rad(s.el);
     dir.set(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az));
-    tgt.set(s.tx, s.ty + (asp < 1 ? h * 0.12 : 0) + (asp >= 1 ? (inset / 2) * (h / H) : 0), s.tz);
+    // Beim Herauszoomen die Blickhöhe absenken, damit das ganze Haus samt Sockel im Bild bleibt
+    let ty = s.ty;
+    if (asp >= 1) { const cap = h * 0.4, w = smooth(clamp((h - 3.4) / 3, 0, 1)); if (cap < ty) ty += (cap - ty) * w; }
+    tgt.set(s.tx, ty + (asp < 1 ? h * 0.12 : 0) + (asp >= 1 ? (inset / 2) * (h / H) : 0), s.tz);
     right.set(Math.cos(az), 0, -Math.sin(az)).multiplyScalar(-off * h * asp);
     pos.copy(tgt).addScaledVector(dir, dist).add(right);
     tgt.add(right);
