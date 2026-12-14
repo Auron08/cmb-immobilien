@@ -8,6 +8,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import HAUS from './haus.json';
 
 const GREEN = 0xa8cd4e;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -49,122 +50,108 @@ function heartShape(sc, shape = new THREE.Shape(), cy = 0) {
   return shape;
 }
 
+/* ---------- Haus: Fotos als Texturen auf sauberer Geometrie ---------- */
+const S = 12.5 / 1097;            // Welt-Einheiten pro Bildpixel
+const CX = 575.5, YB = HAUS.cuts[6];
+const DEPTH = 8.0;
+
+function sidesOnly(geo) {
+  const g = geo.groups.find((x) => x.materialIndex === 1);
+  const out = new THREE.BufferGeometry();
+  ['position', 'normal'].forEach((n) => {
+    const a = geo.attributes[n];
+    out.setAttribute(n, new THREE.BufferAttribute(a.array.slice(g.start * 3, (g.start + g.count) * 3), 3));
+  });
+  return out;
+}
+
+function noiseTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const x = c.getContext('2d');
+  const im = x.createImageData(256, 256);
+  for (let i = 0; i < 256 * 256; i++) {
+    const v = 214 + (Math.random() - 0.5) * 34;
+    im.data[i * 4] = v; im.data[i * 4 + 1] = v; im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255;
+  }
+  x.putImageData(im, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 function build() {
-  const M = {
-    wall: new THREE.MeshPhysicalMaterial({ color: 0xd9d4c8, roughness: 0.6, metalness: 0, clearcoat: 0.25, clearcoatRoughness: 0.5 }),
-    plinth: new THREE.MeshPhysicalMaterial({ color: 0x8d9296, roughness: 0.6, metalness: 0.05 }),
-    roof: new THREE.MeshPhysicalMaterial({ color: 0x9a4b38, roughness: 0.55, metalness: 0.1, clearcoat: 0.2, clearcoatRoughness: 0.5 }),
-    steel: new THREE.MeshPhysicalMaterial({ color: 0xc4c8cb, roughness: 0.16, metalness: 1 }),
-    glass: new THREE.MeshPhysicalMaterial({ color: 0xaec4cf, roughness: 0.03, metalness: 0, transparent: true, opacity: 0.3, clearcoat: 1, envMapIntensity: 2.2, depthWrite: false }),
-    door: new THREE.MeshPhysicalMaterial({ color: 0x86ad34, roughness: 0.38, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.2 }),
-    heart: new THREE.MeshStandardMaterial({ color: 0x2f7d0a, emissive: 0x58c20c, emissiveIntensity: 0.8, roughness: 0.4 }),
-  };
-  const mesh = (geo, mat, x = 0, y = 0, z = 0) => {
-    const m = new THREE.Mesh(geo, mat);
-    m.position.set(x, y, z);
-    return m;
-  };
+  const loader = new THREE.TextureLoader();
+  const tex = (u) => { const t = loader.load(u); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+  const tFront = tex('assets/img/haus/front.jpg');
+  const tBack = tex('assets/img/haus/back.jpg');
+  const tNoise = noiseTexture();
+  const photo = (map, side) => new THREE.MeshStandardMaterial({ map, side, roughness: 0.82, metalness: 0, envMapIntensity: 0.35, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: 0.16 });
+  const MF = photo(tFront, THREE.FrontSide);
+  const MB = photo(tBack, THREE.BackSide);
+  const MS = new THREE.MeshStandardMaterial({ map: tNoise, vertexColors: true, roughness: 0.9, metalness: 0, envMapIntensity: 0.03, emissive: 0x4a4338 });
+  const M = { heart: new THREE.MeshStandardMaterial({ color: 0x4f9a16, emissive: 0x58c20c, emissiveIntensity: 0.8, roughness: 0.35 }) };
 
   const root = new THREE.Group();
   const layers = [];
-  const addLayer = (name, baseY, lift, order, center) => {
+  // Bänder von oben nach unten: 0 Dach … 5 Sockel; layers[] von unten nach oben (Label-Reihenfolge)
+  const LIFT = [0, 1.25, 2.5, 3.75, 5.0, 6.35];
+  const ORDER = [0.05, 0.1, 0.35, 0.55, 0.78, 1.0];
+  let heart;
+  for (let li = 0; li < 6; li++) {
+    const bi = 5 - li;
+    const y0 = HAUS.cuts[bi], y1 = HAUS.cuts[bi + 1];
+    const baseY = (YB - y1) * S, hgt = (y1 - y0) * S;
     const g = new THREE.Group();
     g.position.y = baseY;
     root.add(g);
-    const L = { name, group: g, base: new THREE.Vector3(0, baseY, 0), lift: new THREE.Vector3(...lift), order, center: new THREE.Vector3(...center) };
-    layers.push(L);
-    return g;
-  };
-
-  // 0 Fundament mit Kellerfenstern (Schadenbeurteilung)
-  {
-    const g = addLayer('keller', 0, [0, 0, 0], 0.05, [0, 0.55, 0]);
-    const beton = new THREE.MeshPhysicalMaterial({ color: 0x7d8286, roughness: 0.75, metalness: 0.02 });
-    g.add(mesh(bevBox(11.6, 1.1, 8.6, 0.05), beton, 0, 0.55, 0));
-    const dunkel = new THREE.MeshStandardMaterial({ color: 0x23282b, roughness: 0.4 });
-    [-3.6, 0, 3.6].forEach((x) => g.add(mesh(new THREE.BoxGeometry(1.5, 0.5, 0.06), dunkel, x, 0.62, 4.31)));
-  }
-
-  // 1 Sockel (Verwaltung)
-  {
-    const g = addLayer('sockel', 1.1, [0, 3.8, 0], 0.1, [0, 0.3, 0]);
-    g.add(mesh(bevBox(11.2, 0.6, 8.2, 0.05), M.plinth, 0, 0.3, 0));
-    g.add(mesh(bevBox(2.6, 0.22, 1.3, 0.04), M.plinth, 0, 0.11, 4.7));
-  }
-
-  // 1 Erdgeschoss (Vermietung)
-  {
-    const g = addLayer('eg', 1.7, [0, 6.2, 0], 0.35, [0, 1.5, 0]);
-    const win = [{ x: -3, y: 0.25, w: 1.8, h: 1.5 }, { x: 3, y: 0.25, w: 1.8, h: 1.5 }];
-    g.add(mesh(panel(10, 3, 0.3, [{ x: 0, y: -0.35, w: 1.3, h: 2.3 }, ...win]), M.wall, 0, 1.5, 3.5));
-    g.add(mesh(panel(10, 3, 0.3, win), M.wall, 0, 1.5, -3.5));
-    win.forEach((o) => {
-      g.add(mesh(new THREE.BoxGeometry(o.w + 0.05, o.h + 0.05, 0.03), M.glass, o.x, 1.5 + o.y, 3.5));
-      g.add(mesh(new THREE.BoxGeometry(o.w + 0.05, o.h + 0.05, 0.03), M.glass, o.x, 1.5 + o.y, -3.5));
-    });
-    g.add(mesh(bevBox(1.3, 2.3, 0.1, 0.03), M.door, 0, 1.15, 3.45));
-    g.add(mesh(bevBox(0.08, 0.2, 0.06, 0.02), M.steel, 0.45, 1.1, 3.55));
-    [-1, 1].forEach((s) => g.add(mesh(bevBox(0.3, 3, 6.7), M.wall, s * 4.85, 1.5, 0)));
-    g.add(mesh(bevBox(9.7, 0.2, 6.7), M.wall, 0, 2.9, 0));
-  }
-
-  // 2 und 3 Obergeschosse (Verkauf, Kauf)
-  [['og', 4.7, 7.9, 0.55, true], ['og2', 7.5, 10.2, 0.78, false]].forEach(([nm, baseY, lift, ord, balkon]) => {
-    const g = addLayer(nm, baseY, [0, lift, 0], ord, [0, 1.4, 0]);
-    const win = [-3, 0, 3].map((x) => ({ x, y: 0.1, w: 1.5, h: 1.4 }));
-    g.add(mesh(panel(10, 2.8, 0.3, win), M.wall, 0, 1.4, 3.5));
-    g.add(mesh(panel(10, 2.8, 0.3, win), M.wall, 0, 1.4, -3.5));
-    win.forEach((o) => {
-      g.add(mesh(new THREE.BoxGeometry(o.w + 0.05, o.h + 0.05, 0.03), M.glass, o.x, 1.4 + o.y, 3.5));
-      g.add(mesh(new THREE.BoxGeometry(o.w + 0.05, o.h + 0.05, 0.03), M.glass, o.x, 1.4 + o.y, -3.5));
-    });
-    [-1, 1].forEach((s) => g.add(mesh(bevBox(0.3, 2.8, 6.7), M.wall, s * 4.85, 1.4, 0)));
-    g.add(mesh(bevBox(9.7, 0.2, 6.7), M.wall, 0, 2.7, 0));
-    // Balkon mit Geländer
-    if (balkon) {
-    g.add(mesh(bevBox(3.4, 0.14, 1.2, 0.03), M.plinth, 0, 0.1, 4.1));
-    const rail = new THREE.BoxGeometry(3.4, 0.04, 0.04);
-    g.add(mesh(rail, M.steel, 0, 0.95, 4.65));
-    for (let x = -1.6; x <= 1.61; x += 0.4) g.add(mesh(new THREE.BoxGeometry(0.04, 0.85, 0.04), M.steel, x, 0.55, 4.65));
-    [-1.7, 1.7].forEach((x) => g.add(mesh(new THREE.BoxGeometry(0.04, 0.04, 1.1), M.steel, x, 0.95, 4.1)));
+    const pts = HAUS.bands[bi][0];
+    const shape = new THREE.Shape(pts.map(([px, py]) => new THREE.Vector2((px - CX) * S, (y1 - py) * S)));
+    // Vorder-/Rückseite
+    const cap = new THREE.ShapeGeometry(shape);
+    const pos = cap.attributes.position, uvF = [], uvB = [];
+    for (let i = 0; i < pos.count; i++) {
+      const px = pos.getX(i) / S + CX, py = y1 - pos.getY(i) / S;
+      uvF.push(px / 1152, 1 - py / 864);
+      uvB.push((2 * CX - px) / 1152, 1 - py / 864);
     }
-  });
-
-  // 3 Dach mit Giebel und Herz (Bewertung)
-  let heart;
-  {
-    const g = addLayer('dach', 10.3, [0, 12.6, 0], 1.0, [0, 1.6, 0]);
-    const a = Math.atan2(3.3, 5.6);
-    const len = Math.hypot(5.6, 3.3);
-    [-1, 1].forEach((s) => {
-      const slab = mesh(bevBox(len, 0.22, 8.4, 0.04), M.roof, s * 2.8, 1.65, 0);
-      slab.rotation.z = -s * a;
-      g.add(slab);
-    });
-    g.add(mesh(bevBox(0.5, 0.2, 8.4, 0.04), M.steel, 0, 3.32, 0));
-    g.add(mesh(bevBox(0.9, 2.0, 0.9, 0.04), M.roof, 3.2, 2.2, -1.2));
-    const tri = (withHole) => {
-      const s = new THREE.Shape();
-      s.moveTo(-5, 0); s.lineTo(5, 0); s.lineTo(0, 3.15); s.closePath();
-      if (withHole) s.holes.push(heartShape(0.7, new THREE.Path(), 1.3));
-      return new THREE.ExtrudeGeometry(s, { depth: 0.25, bevelEnabled: false, curveSegments: 14 });
-    };
-    const front = mesh(tri(true), M.wall, 0, 0.0, 3.375);
-    // Herzfenster: Loch auf Höhe y = 1.25 verschieben
-    front.geometry.translate(0, 0, 0);
-    g.add(front);
-    const back = mesh(tri(false), M.wall, 0, 0, -3.625);
-    g.add(back);
-    // Das Herz selbst (leuchtend) sitzt im Giebelfenster
-    const hs = heartShape(0.62);
-    const hg = new THREE.ExtrudeGeometry(hs, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.03, bevelSegments: 3, curveSegments: 20 });
-    hg.translate(0, 0, -0.05);
-    heart = mesh(hg, M.heart, 0, 1.3, 3.5);
-    g.add(heart);
+    const capF = cap, capB = cap.clone();
+    capF.setAttribute('uv', new THREE.Float32BufferAttribute(uvF, 2));
+    capB.setAttribute('uv', new THREE.Float32BufferAttribute(uvB, 2));
+    const f = new THREE.Mesh(capF, MF); f.position.z = DEPTH / 2;
+    const b = new THREE.Mesh(capB, MB); b.position.z = -DEPTH / 2;
+    // Seitenflächen / Schnittflächen
+    const sg = sidesOnly(new THREE.ExtrudeGeometry(shape, { depth: DEPTH, bevelEnabled: false }));
+    sg.translate(0, 0, -DEPTH / 2);
+    const n = sg.attributes.normal, p = sg.attributes.position, col = [], uv = [];
+    const stone = bi >= 4;
+    for (let i = 0; i < n.count; i++) {
+      const ny = n.getY(i);
+      let c;
+      if (Math.abs(ny) > 0.95) c = [0.62, 0.52, 0.36];            // Geschossdecke / Schnittfläche
+      else if (ny > 0.1) c = [0.17, 0.165, 0.16];                   // Dachfläche
+      else c = stone ? [0.95, 0.88, 0.72] : [1, 0.96, 0.86];    // Putz / Naturstein
+      col.push(...c);
+      uv.push((p.getX(i) + p.getZ(i)) * 0.35, p.getY(i) * 0.35);
+    }
+    sg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    sg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    const s = new THREE.Mesh(sg, MS);
+    g.add(f, b, s);
+    layers.push({ name: ['sockel', 'verwaltung', 'vermietung', 'verkauf', 'kauf', 'dach'][li], group: g, base: new THREE.Vector3(0, baseY, 0), lift: new THREE.Vector3(0, LIFT[li], 0), order: ORDER[li], center: new THREE.Vector3(0, hgt / 2, 0) });
+    if (bi === 0) {
+      // Herz exakt an der Bildposition im Mittelgiebel
+      const hp = HAUS.heart, hx = hp.reduce((a, q) => a + q[0], 0) / hp.length, hy = (Math.min(...hp.map((q) => q[1])) + Math.max(...hp.map((q) => q[1]))) / 2;
+      const hs = new THREE.Shape(hp.map(([px, py]) => new THREE.Vector2((px - 576) * S * 1.04, (292 - py) * S * 1.04)));
+      const hg = new THREE.ExtrudeGeometry(hs, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 4, curveSegments: 12 });
+      heart = new THREE.Mesh(hg, M.heart);
+      heart.position.set(0, (YB - 292) * S - baseY, DEPTH / 2 + 0.01);
+      g.add(heart);
+    }
   }
   heart.userData.base = heart.position.clone();
-  heart.userData.lift = new THREE.Vector3(0, 0.9, 3.2);
-
+  heart.userData.lift = new THREE.Vector3(0, 0.9, 2.4);
   return { root, layers, heart, M };
 }
 
@@ -293,7 +280,7 @@ function start() {
   const gr = sx.createRadialGradient(64, 64, 6, 64, 64, 64);
   gr.addColorStop(0, 'rgba(0,0,0,.95)'); gr.addColorStop(0.55, 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
   sx.fillStyle = gr; sx.fillRect(0, 0, 128, 128);
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(22, 18), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(19, 14), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.y = 0.01;
   scene.add(shadow);
@@ -329,11 +316,11 @@ function start() {
 
   /* ---------- Kamera-Cues, an Abschnitte gebunden ---------- */
   const CUES = [
-    { id: 'beat-hero', frame: 17.5, az: 26, el: -1, t: [0, 7.4, 0], off: 0.2, e: 0, ts: 1 },
-    { id: 'beat-close', frame: 3.8, az: 6, el: 5, t: [0, 11.6, 3.5], off: 0.3, e: 0, ts: 0.22 },
-    { id: 'beat-apart', frame: 43, az: -22, el: 7, t: [0, 13.6, 0], off: 0.1, e: 1, ts: 1 },
-    { id: 'beat-around', frame: 43, az: 150, el: 12, t: [0, 13.6, 0], off: 0.1, e: 1, ts: 1 },
-    { id: 'beat-outro', frame: 18.5, az: 330, el: 0, t: [0, 7.2, 0], off: -0.2, e: 0, ts: 1 },
+    { id: 'beat-hero', frame: 15.5, az: 26, el: -1, t: [0, 3.3, 0], off: 0.2, e: 0, ts: 1 },
+    { id: 'beat-close', frame: 3.4, az: 6, el: 4, t: [0, 4.3, 4], off: 0.3, e: 0, ts: 0.22 },
+    { id: 'beat-apart', frame: 29, az: -22, el: 7, t: [0, 6.6, 0], off: -0.06, e: 1, ts: 1 },
+    { id: 'beat-around', frame: 27, az: 150, el: 12, t: [0, 6.6, 0], off: 0.1, e: 1, ts: 1 },
+    { id: 'beat-outro', frame: 16.5, az: 330, el: 0, t: [0, 3.3, 0], off: -0.2, e: 0, ts: 1 },
   ];
   const KEYS = ['frame', 'az', 'el', 'off', 'e', 'ts', 'tx', 'ty', 'tz'];
   CUES.forEach((c) => { [c.tx, c.ty, c.tz] = c.t; });
@@ -392,7 +379,7 @@ function start() {
       const L = layers[i];
       if (!L) return;
       if (!desktop) { li.style.opacity = ''; li.style.transform = ''; lines[i].style.opacity = 0; return; }
-      v3.copy(L.group.position).add(L.center); v3.x = 5.6;
+      v3.copy(L.group.position).add(L.center); v3.x = 7.0;
       v3.project(camera);
       const px = (v3.x * 0.5 + 0.5) * W, py = (-v3.y * 0.5 + 0.5) * H;
       const lx = Math.min(W * 0.77, W - maxLiW - 24);
