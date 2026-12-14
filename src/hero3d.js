@@ -90,7 +90,7 @@ function build() {
   const photo = (map, side) => new THREE.MeshStandardMaterial({ map, side, roughness: 0.82, metalness: 0, envMapIntensity: 0.35, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: 0.16 });
   const MF = photo(tFront, THREE.FrontSide);
   const MB = photo(tBack, THREE.BackSide);
-  const MS = new THREE.MeshStandardMaterial({ map: tNoise, vertexColors: true, roughness: 0.9, metalness: 0, envMapIntensity: 0.03, emissive: 0x4a4338 });
+  const MS = new THREE.MeshStandardMaterial({ map: tNoise, vertexColors: true, roughness: 0.9, metalness: 0, envMapIntensity: 0.03, emissive: 0x6a6254 });
   const M = { heart: new THREE.MeshStandardMaterial({ color: 0x4f9a16, emissive: 0x58c20c, emissiveIntensity: 0.8, roughness: 0.35 }) };
 
   const root = new THREE.Group();
@@ -210,6 +210,7 @@ function makeWorld(scene) {
   const meadow = new THREE.Mesh(new THREE.CircleGeometry(900, 64), new THREE.MeshBasicMaterial({ color: 0xaacd4d }));
   meadow.rotation.x = -Math.PI / 2;
   meadow.position.y = -0.02;
+  meadow.visible = false;
   world.add(meadow);
 
   const mat = (color, rough = 0.9) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0, flatShading: true, envMapIntensity: 0.6 });
@@ -223,6 +224,7 @@ function makeWorld(scene) {
   scene.add(sky);
   const dome = new THREE.Mesh(new THREE.SphereGeometry(600, 32, 16), new THREE.MeshBasicMaterial({ map: skyTexture(SKY_STOPS), side: THREE.BackSide, fog: false, depthWrite: false }));
   dome.renderOrder = -10;
+  dome.visible = false;
   scene.add(dome);
   // Sonnenlicht, kommt immer von schräg vorn links oben (relativ zur Kamera)
   const lights = new THREE.Group();
@@ -249,7 +251,7 @@ function start() {
   const SNAP = /[?&]snap\b/.test(location.search);
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', alpha: false });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', alpha: true, premultipliedAlpha: false });
   } catch (e) {
     html.classList.add('no3d');
     return;
@@ -263,8 +265,7 @@ function start() {
   renderer.toneMappingExposure = 0.88;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xdff0ff);
-  scene.fog = new THREE.Fog(0x7dbaf0, 160, 640);
+  renderer.setClearColor(0x000000, 0); // Küstenfoto liegt als festes CSS-Bild hinter dem Canvas
   scene.environment = dayEnv(renderer);
   scene.environmentIntensity = 0.5;
 
@@ -316,11 +317,11 @@ function start() {
 
   /* ---------- Kamera-Cues, an Abschnitte gebunden ---------- */
   const CUES = [
-    { id: 'beat-hero', frame: 15.5, az: 26, el: -1, t: [0, 3.3, 0], off: 0.2, e: 0, ts: 1 },
+    { id: 'beat-hero', frame: 14.3, az: 26, el: -1, t: [0, 4.9, 0], off: 0.2, e: 0, ts: 1 },
     { id: 'beat-close', frame: 3.4, az: 6, el: 4, t: [0, 4.3, 4], off: 0.3, e: 0, ts: 0.22 },
     { id: 'beat-apart', frame: 29, az: -22, el: 7, t: [0, 6.6, 0], off: -0.06, e: 1, ts: 1 },
     { id: 'beat-around', frame: 27, az: 150, el: 12, t: [0, 6.6, 0], off: 0.1, e: 1, ts: 1 },
-    { id: 'beat-outro', frame: 16.5, az: 330, el: 0, t: [0, 3.3, 0], off: -0.2, e: 0, ts: 1 },
+    { id: 'beat-outro', frame: 15.5, az: 330, el: 0, t: [0, 4.9, 0], off: -0.2, e: 0, ts: 1 },
   ];
   const KEYS = ['frame', 'az', 'el', 'off', 'e', 'ts', 'tx', 'ty', 'tz'];
   CUES.forEach((c) => { [c.tx, c.ty, c.tz] = c.t; });
