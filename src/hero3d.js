@@ -115,7 +115,7 @@ function build() {
     const shape = new THREE.Shape(pts.map(([px, py]) => new THREE.Vector2((px - CX) * S, (y1 - py) * S)));
     const EL = (y1 - 292) * S;            // Traufhöhe im Dachband
     const sqz = (q) => {                   // Walmdach: fällt zur Vorder-/Rückseite hin ab, der Mittelgiebel bleibt
-      const wgt = clamp((Math.abs(q.x) - 1.25) / 0.65, 0, 1), lim = EL + (DEPTH / 2 - Math.abs(q.z)) * 0.6;
+      const wgt = smooth(clamp((Math.abs(q.x) - 1.3) / 1.7, 0, 1)), lim = EL + (DEPTH / 2 - Math.abs(q.z)) * 0.6;
       if (q.y > lim) q.y += (lim - q.y) * wgt;
     };
     const densify = (shp) => {
@@ -412,17 +412,22 @@ function start() {
     const asp = W / H;
     let h = s.frame, off = s.off;
     if (asp < 1) { h = s.frame * clamp(0.62 / asp, 1, 2.4); off = 0; }
-    else if (s.e > 0.01) {
-      // Explosionsansicht: Haus zwischen Textkarte (links) und Beschriftungen (rechts) einpassen
+    else if (s.e > 0.001) {
+      // Explosionsansicht: Haus zwischen Textkarte (links) und Beschriftungen (rechts) einpassen.
+      // Weicher Übergang (w) statt Sprung: Kamera gleitet vom Normalbild in die Einpassung.
       const card = document.querySelector('#beat-apart .beat-inner');
       const cardR = card ? card.getBoundingClientRect().right : W * 0.4;
       const liW = Math.max.apply(null, labels.map((x) => x.offsetWidth));
       const lx = Math.min(W * 0.77, W - liW - 24) - 14;
       const gap = Math.max(240, lx - cardR - 36);
       const fit = clamp(14.6 * H / gap, 22, 40);
-      h = s.frame + (fit - s.frame) * s.e;
-      h = Math.max(h, (6.2 + 6.4 * s.e) * 1.45 * (H / (H - inset))); // ganzer Stapel bleibt im Bild
-      off = s.off + (((cardR + lx) / 2 / W - 0.5) - s.off) * s.e;
+      const k0 = inset > 0 ? H / (H - inset) : 1;
+      const h0 = s.frame * k0;
+      let h1 = s.frame + (fit - s.frame) * s.e;
+      h1 = Math.max(h1, (6.2 + 6.4 * s.e) * 1.45 * k0);
+      const w = smooth(clamp(s.e / 0.35, 0, 1));
+      h = h0 + (h1 - h0) * w;
+      off = s.off + (((cardR + lx) / 2 / W - 0.5) - s.off) * s.e * w;
     }
     else if (inset > 0) h = s.frame * (H / (H - inset));
     const dist = h / 2 / Math.tan(rad(camera.fov / 2));
