@@ -510,3 +510,6 @@ p.lead + p.lead, .section-head p + p, .hv-lead + .hv-lead, .cta p + p { margin-t
 .ref-stadt + .ref-stadt { margin-top: 2.5rem; }
 .ref-stadt-titel { font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; color: #5b7a12; margin: 0 0 1rem; font-weight: 600; }
 .ref-gruppe[hidden] { display: none; }
+
+/* Startseiten-Textfelder weiter links (Desktop) */
+@media (min-width: 761px) { #story .beat { padding-left: max(1.5rem, 5.8vw); } }
