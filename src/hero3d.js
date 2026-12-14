@@ -366,7 +366,7 @@ function start() {
     { id: 'beat-close', frame: 3.4, az: 6, el: 4, t: [0, 4.3, 4], off: 0.3, e: 0, ts: 0.22 },
     { id: 'beat-apart', frame: 31, az: -22, el: 7, t: [0, 6.6, 0], off: 0.13, e: 1, ts: 1 },
     { id: 'beat-around', frame: 31, az: 150, el: 12, t: [0, 6.6, 0], off: 0.13, e: 1, ts: 1 },
-    { id: 'beat-outro', frame: 15.5, az: 330, el: 0, t: [0, 4.5, 0], off: -0.2, e: 0, ts: 1 },
+    { id: 'beat-outro', frame: 14.3, az: 363, el: 0, t: [0, 4.5, 0], off: 0.2, e: 0, ts: 1 },
   ];
   const KEYS = ['frame', 'az', 'el', 'off', 'e', 'ts', 'tx', 'ty', 'tz'];
   CUES.forEach((c) => { [c.tx, c.ty, c.tz] = c.t; });
@@ -383,6 +383,8 @@ function start() {
     c.off = (bx / W - 0.5) / k;
     c.ty = (by - H / 2) * hF / (H * k) - (inset / 2) * (hF / H);
     c.t[1] = c.ty;
+    const o = CUES[CUES.length - 1];   // Ende: Haus wieder original am Gehweg
+    o.frame = c.frame; o.off = c.off; o.ty = c.ty; o.t[1] = c.ty;
   }
   let ats = [0, 0.25, 0.5, 0.75, 1];
   function computeAt() {
