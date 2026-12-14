@@ -317,11 +317,11 @@ function start() {
 
   /* ---------- Kamera-Cues, an Abschnitte gebunden ---------- */
   const CUES = [
-    { id: 'beat-hero', frame: 14.3, az: 26, el: -1, t: [0, 4.9, 0], off: 0.2, e: 0, ts: 1 },
+    { id: 'beat-hero', frame: 14.3, az: 3, el: 0, t: [0, 4.5, 0], off: 0.2, e: 0, ts: 1 },
     { id: 'beat-close', frame: 3.4, az: 6, el: 4, t: [0, 4.3, 4], off: 0.3, e: 0, ts: 0.22 },
-    { id: 'beat-apart', frame: 29, az: -22, el: 7, t: [0, 6.6, 0], off: -0.06, e: 1, ts: 1 },
-    { id: 'beat-around', frame: 27, az: 150, el: 12, t: [0, 6.6, 0], off: 0.1, e: 1, ts: 1 },
-    { id: 'beat-outro', frame: 15.5, az: 330, el: 0, t: [0, 4.9, 0], off: -0.2, e: 0, ts: 1 },
+    { id: 'beat-apart', frame: 31, az: -22, el: 7, t: [0, 6.6, 0], off: 0.13, e: 1, ts: 1 },
+    { id: 'beat-around', frame: 31, az: 150, el: 12, t: [0, 6.6, 0], off: 0.13, e: 1, ts: 1 },
+    { id: 'beat-outro', frame: 15.5, az: 330, el: 0, t: [0, 4.5, 0], off: -0.2, e: 0, ts: 1 },
   ];
   const KEYS = ['frame', 'az', 'el', 'off', 'e', 'ts', 'tx', 'ty', 'tz'];
   CUES.forEach((c) => { [c.tx, c.ty, c.tz] = c.t; });
@@ -351,7 +351,18 @@ function start() {
     const asp = W / H;
     let h = s.frame, off = s.off;
     if (asp < 1) { h = s.frame * clamp(0.62 / asp, 1, 2.4); off = 0; }
-    else if (inset > 0) h = s.frame * (H / (H - inset)) * (s.e > 0.5 ? 0.86 : 1);
+    else if (s.e > 0.01) {
+      // Explosionsansicht: Haus zwischen Textkarte (links) und Beschriftungen (rechts) einpassen
+      const card = document.querySelector('#beat-apart .beat-inner');
+      const cardR = card ? card.getBoundingClientRect().right : W * 0.4;
+      const liW = Math.max.apply(null, labels.map((x) => x.offsetWidth));
+      const lx = Math.min(W * 0.77, W - liW - 24) - 14;
+      const gap = Math.max(240, lx - cardR - 36);
+      const fit = clamp(14.6 * H / gap, 22, 40);
+      h = s.frame + (fit - s.frame) * s.e;
+      off = s.off + (((cardR + lx) / 2 / W - 0.5) - s.off) * s.e;
+    }
+    else if (inset > 0) h = s.frame * (H / (H - inset));
     const dist = h / 2 / Math.tan(rad(camera.fov / 2));
     const az = rad(s.az), el = rad(s.el);
     dir.set(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az));
@@ -375,19 +386,29 @@ function start() {
   function updateLabels(e) {
     const desktop = W >= 900;
     const vis = desktop ? smooth(clamp((e - 0.8) / 0.2, 0, 1)) * smooth(1 - clamp(Math.abs(cur.az + 22) / 55, 0, 1)) : 0;
+    if (!desktop) { labels.forEach((li, i) => { li.style.opacity = ''; li.style.transform = ''; lines[i].style.opacity = 0; }); return; }
     const maxLiW = Math.max.apply(null, labels.map((x) => x.offsetWidth));
-    labels.forEach((li, i) => {
+    const lx = Math.min(W * 0.77, W - maxLiW - 24);
+    const n = labels.length, GAP = 16;
+    const px = [], py = [], hh = [];
+    for (let i = 0; i < n; i++) {
       const L = layers[i];
-      if (!L) return;
-      if (!desktop) { li.style.opacity = ''; li.style.transform = ''; lines[i].style.opacity = 0; return; }
+      if (!L) { px.push(0); py.push(0); hh.push(0); continue; }
       v3.copy(L.group.position).add(L.center); v3.x = 7.0;
       v3.project(camera);
-      const px = (v3.x * 0.5 + 0.5) * W, py = (-v3.y * 0.5 + 0.5) * H;
-      const lx = Math.min(W * 0.77, W - maxLiW - 24);
+      px.push((v3.x * 0.5 + 0.5) * W); py.push((-v3.y * 0.5 + 0.5) * H); hh.push(labels[i].offsetHeight);
+    }
+    // Beschriftungen entzerren: von oben (Index n-1) nach unten mit Mindestabstand, dann um den Schwerpunkt zentrieren
+    const ly = py.slice();
+    for (let i = n - 2; i >= 0; i--) ly[i] = Math.max(ly[i], ly[i + 1] + (hh[i] + hh[i + 1]) / 2 + GAP);
+    const shift = (py.reduce((a, b) => a + b, 0) - ly.reduce((a, b) => a + b, 0)) / n;
+    for (let i = 0; i < n; i++) ly[i] += shift;
+    labels.forEach((li, i) => {
+      if (!layers[i]) return;
       li.style.opacity = vis.toFixed(3);
-      li.style.transform = `translate(${lx}px, ${py}px) translateY(-50%)`;
-      lines[i].setAttribute('x1', px); lines[i].setAttribute('y1', py);
-      lines[i].setAttribute('x2', lx - 14); lines[i].setAttribute('y2', py);
+      li.style.transform = `translate(${lx}px, ${ly[i]}px) translateY(-50%)`;
+      lines[i].setAttribute('x1', px[i]); lines[i].setAttribute('y1', py[i]);
+      lines[i].setAttribute('x2', lx - 14); lines[i].setAttribute('y2', ly[i]);
       lines[i].style.opacity = (vis * 0.7).toFixed(3);
     });
   }
